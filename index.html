@@ -1,0 +1,112 @@
+<!-- ============================================ -->
+<!-- FILE 1: index.html                          -->
+<!-- ============================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Physics 112 · Quiz</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlBoeXNpY3MgMTEyIFF1aXoiLAogICJzaG9ydF9uYW1lIjogIlBoeXMxMTIiLAogICJkZXNjcmlwdGlvbiI6ICJJbnRlcmFjdGl2ZSBwaHlzaWNzIHF1aXogd2l0aCBhbGwgcXVlc3Rpb25zLiIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZjhmYWZjIiwKICAidGhlbWVfY29sb3IiOiAiIzFhMjAyYyIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCw8c3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDUxMiA1MTInPjxyZWN0IHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyBmaWxsPScjMjA3M2U4Jy8+PHRleHQgeD0nMTUwJyB5PSczMjAnIGZvbnQtc2l6ZT0nMjAwJyBmaWxsPSd3aGl0ZScgZm9udC1mYW1pbHk9J3NhbnMtc2VyaWYnPvCYjTwvdGV4dD48L3N2Zz4iLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLAogICAgICAicHVycG9zZSI6ICJhbnkgbWFzayBhbnlsYW5nIgogICAgfQogIF0KfQ==" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="root">
+        <!-- Navigation -->
+        <nav class="nav-bar" id="mainNav">
+            <div class="nav-brand">⚛ Physics 112</div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-page="practice">📝 Practice</button>
+                <button class="nav-btn" data-page="exam">🎯 Exam</button>
+                <button class="nav-btn" data-page="settings">⚙️ Settings</button>
+            </div>
+            <div class="nav-stats" id="navStats">📊 0</div>
+        </nav>
+
+        <!-- Pages -->
+        <div class="page-container">
+            <!-- PRACTICE PAGE -->
+            <div class="page active" id="page-practice">
+                <div class="page-header">
+                    <h2>📝 Practice Mode</h2>
+                    <p>Learn at your own pace · Instant feedback</p>
+                </div>
+                <div class="quiz-area" id="practiceArea">
+                    <div class="progress"><div class="progress-fill" id="practiceProgress" style="width:0%"></div></div>
+                    <div id="practiceDisplay"></div>
+                </div>
+            </div>
+
+            <!-- EXAM PAGE -->
+            <div class="page" id="page-exam">
+                <div class="page-header">
+                    <h2>🎯 Exam Mode</h2>
+                    <p>Test your knowledge · No feedback until the end</p>
+                </div>
+                <div class="quiz-area" id="examArea">
+                    <div class="progress"><div class="progress-fill" id="examProgress" style="width:0%"></div></div>
+                    <div id="examDisplay"></div>
+                </div>
+            </div>
+
+            <!-- SETTINGS PAGE -->
+            <div class="page" id="page-settings">
+                <div class="page-header">
+                    <h2>⚙️ Settings</h2>
+                    <p>Customize your experience</p>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3>🎨 Appearance</h3>
+                        <div class="setting-row">
+                            <label>Theme</label>
+                            <select id="themeSelect"><option value="light">☀️ Light</option><option value="dark">🌙 Dark</option></select>
+                        </div>
+                        <div class="setting-row">
+                            <label>Accent Color</label>
+                            <input type="color" id="accentColor" value="#2563eb" />
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>🔀 Quiz Behavior</h3>
+                        <div class="setting-row">
+                            <label>Shuffle Questions</label>
+                            <input type="checkbox" id="shuffleToggle" checked />
+                        </div>
+                        <div class="setting-row">
+                            <label>Show Correct Answer</label>
+                            <input type="checkbox" id="showAnswerToggle" checked />
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>📊 Statistics</h3>
+                        <div class="stat-row">
+                            <span>Total Questions</span>
+                            <span id="statTotal">365</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Practice Attempts</span>
+                            <span id="statPractice">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Exam Attempts</span>
+                            <span id="statExam">0</span>
+                        </div>
+                        <button class="btn btn-secondary" id="resetStatsBtn">Reset Stats</button>
+                    </div>
+                    <div class="settings-card">
+                        <h3>💾 About</h3>
+                        <p style="color:var(--text-secondary);">Physics 112 Quiz App</p>
+                        <p style="color:var(--text-secondary); font-size:0.9rem;">Developed by Georg · PWA Ready</p>
+                        <p style="color:var(--text-secondary); font-size:0.85rem; margin-top:8px;">All questions from official lecture notes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">developed by Georg · Physics 112</div>
+    </div>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
